@@ -1,0 +1,219 @@
+:root {
+  --color-primary: #00a36c;
+  --color-secondary: #004d40;
+  --color-background: #f8f8f8;
+  --color-text: #333333;
+  --color-text-light: #a9a9a9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* --- STICKY FOOTER DENGAN FLEXBOX --- */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+main {
+  flex-grow: 1;
+}
+
+.cta-button {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: white;
+  padding: 12px 25px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+  margin-top: 15px;
+}
+
+.cta-button:hover {
+  background-color: #00895a;
+}
+
+/*  Layout Flexbox - Header/Navbar */
+header {
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 20px;
+}
+
+.navbar h1 {
+  font-size: 1.8em;
+  color: var(--color-primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+  padding-bottom: 5px;
+}
+
+.nav-links a.active {
+  color: var(--color-primary);
+  border-bottom: 3px solid var(--color-primary);
+}
+
+/*  Layout Flexbox - Konten Utama (Main + Aside) */
+/* Kriteria: Layout menggunakan Flexbox */
+#content {
+  display: flex;
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+  gap: 30px;
+}
+
+.main-content {
+  flex: 3;
+  min-width: 0;
+}
+
+.sidebar {
+  flex: 1;
+  min-width: 250px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+/*  Footer (Modern & Seragam) */
+footer {
+  background-color: var(--color-secondary);
+  color: var(--color-text-light);
+  padding: 25px 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-links a {
+  color: var(--color-text-light);
+  text-decoration: none;
+  margin-left: 15px;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: var(--color-primary);
+}
+
+/*  Layout Flexbox - Grid Produk (product.html) */
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.product-card {
+  flex: 1 1 calc(33.333% - 20px);
+  min-width: 250px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  transition: transform 0.5s;
+}
+
+.product-card.popular {
+  border: 3px solid var(--color-primary);
+  padding: 17px;
+}
+
+.product-card img {
+  width: 80px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.product-card .price {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: var(--color-secondary);
+  margin: 10px 0;
+}
+
+.sidebar a {
+  text-decoration: none;
+}
+/*  Responsif (Media Query) */
+
+/* Tablet (max-width: 900px) */
+@media screen and (max-width: 900px) {
+  #content {
+    flex-direction: column;
+  }
+  .main-content {
+    order: 2;
+  }
+  .sidebar {
+    order: 1;
+    min-width: auto;
+  }
+  .product-card {
+    flex: 1 1 calc(50% - 20px);
+  }
+}
+
+/* Mobile (max-width: 600px) */
+@media screen and (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-links {
+    width: 100%;
+    margin-top: 15px;
+    justify-content: space-around;
+  }
+  .product-card {
+    flex: 1 1 100%;
+  }
+  .footer-content {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
